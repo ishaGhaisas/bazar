@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String     @id @default(cuid())
+  email     String     @unique
+  name      String
+  password  String
+  isVerified Boolean  @default(false)
+  otp String?
+  otpExpiresAt DateTime?
+  createdAt DateTime   @default(now())
+  listings  Listing[]  @relation("UserListings") 
+  orders    Order[]
+}
+
+model Listing {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  price       Float
+  imageUrl    String
+  category    String
+  createdAt   DateTime @default(now())
+  userId      String
+  user        User     @relation("UserListings", fields: [userId], references: [id]) 
+  orders      Order[]
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  userId        String
+  user          User        @relation(fields: [userId], references: [id])
+  listingId     String
+  listing       Listing     @relation(fields: [listingId], references: [id])
+  status        OrderStatus @default(PENDING)
+  priceAtOrder  Float
+  quantity      Int         @default(1)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+enum OrderStatus {
+  PENDING
+  RESERVED
+  PAID
+  CANCELLED
+}
+

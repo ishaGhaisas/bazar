@@ -1,0 +1,37 @@
+{
+  "name": "bazar",
+  "private": true,
+  "version": "1.0.0",
+  "main": "index.js",
+  "workspaces": [
+    "apps/*",
+    "services/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:frontend": "cd apps/frontend && npm run dev",
+    "build:frontend": "cd apps/frontend && npm run build", 
+    "dev:backend": "cd apps/backend && npm run dev",
+    "build:backend": "cd apps/backend && npm run build",
+    "db:seed": "node prisma/seed.js" 
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "packageManager": "npm@10.2.0",
+  "devDependencies": {
+    "prisma": "^6.10.1",
+    "turbo": "^2.5.4"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.10.1",
+    "@stomp/stompjs": "^7.1.1",
+    "bcrypt": "^6.0.0",
+    "node-fetch": "^2.7.0",
+    "ws": "^8.18.3"
+  },
+  "prisma": {
+    "schema": "prisma/schema.prisma"
+  }
+}

@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: bazar-postgres
+    environment:
+      POSTGRES_DB: bazar
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - bazar-network
+
+  # Backend API
+  backend:
+    build:
+      context: ./apps/backend
+      dockerfile: Dockerfile
+    container_name: bazar-backend
+    environment:
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/bazar
+      - JWT_SECRET=
+      - STRIPE_SECRET_KEY=
+      - NODE_ENV=development
+    ports:
+      - "4000:4000"
+    depends_on:
+      - postgres
+    volumes:
+      - ./apps/backend:/app
+      - /app/node_modules
+    networks:
+      - bazar-network
+    command: npm run dev
+
+  # Frontend Next.js App
+  frontend:
+    build:
+      context: ./apps/frontend
+      dockerfile: Dockerfile
+    container_name: bazar-frontend
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:4000
+      - NODE_ENV=production
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+    networks:
+      - bazar-network
+
+volumes:
+  postgres_data:
+
+networks:
+  bazar-network:
+    driver: bridge 

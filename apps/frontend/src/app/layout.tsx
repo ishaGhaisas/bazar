@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
+import "./globals.css";
+import { ReactNode } from "react";
+import { Inter } from "next/font/google";
+import { ReduxProvider } from "@/components/ReduxProvider";
+import Header from "@/components/Header";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const inter = Inter({ 
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
+
+export const metadata: Metadata = {
+  title: "Bazar - Buy & Sell Anything, Easily",
+  description: "A modern marketplace for everyone. Buy, sell, and discover great deals on Bazar.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className={`${inter.variable} ${geistSans.variable} ${geistMono.variable}`}>
+      <body className="min-h-screen bg-gray-50">
+        <ReduxProvider>
+            <Header />
+              {children}
+        </ReduxProvider>
+      </body>
+    </html>
+  );
+}

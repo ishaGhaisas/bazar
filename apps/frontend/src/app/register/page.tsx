@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 export default function RegisterPage() {
-  const [step, setStep] = useState<'register' | 'verify'>('verify');
+  const [step, setStep] = useState<'register' | 'verify'>('register');
   const [formData, setFormData] = useState({
     name: "",
     email: "",
